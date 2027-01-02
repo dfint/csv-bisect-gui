@@ -5,7 +5,7 @@ from functools import partial
 from itertools import islice
 from operator import itemgetter
 from tkinter import ttk
-from typing import TYPE_CHECKING, Any, Generic, TypeVar
+from typing import TYPE_CHECKING, Any
 
 from bidict import MutableBidict, bidict
 from tkinter_layout_helpers import grid_manager, pack_manager
@@ -15,10 +15,7 @@ from csv_bisect_gui.scrollbar_frame import ScrollbarFrame
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-T = TypeVar("T")
-
-
-class Node(Generic[T]):
+class Node[T]:
     _all_items: list[T]
     start: int
     end: int
@@ -82,7 +79,7 @@ class Node(Generic[T]):
         return f"{self.__class__.__name__}(..., {self.start}, {self.end})"
 
 
-class BisectTool(tk.Frame, Generic[T]):
+class BisectTool[T](tk.Frame):
     _strings: list[T] | None
     _nodes_by_item_ids: MutableBidict[str, Node[T]]
 

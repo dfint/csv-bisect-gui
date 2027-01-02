@@ -1,12 +1,10 @@
 import tkinter as tk
 from collections.abc import Callable, Mapping
 from tkinter import ttk
-from typing import Any, Generic, Literal, TypeVar
-
-TWidget = TypeVar("TWidget")
+from typing import Any, Literal
 
 
-class ScrollbarFrame(tk.Frame, Generic[TWidget]):
+class ScrollbarFrame[TWidget](tk.Frame):
     """
     A frame with scrollbars which can be added to any widget which supports scrolling (e.g. Text, Listbox, Entry, etc.)
     """
